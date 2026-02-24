@@ -72,4 +72,16 @@ const defend = (player) => {
   changeTurn();
 };
 
+function heal(player) {
+  if (!isGameActive) {
+    console.log("The game is over.");
+    return;
+  }
 
+  const healingPoints = 10;
+  player.hp += healingPoints;
+  if (player.hp > 100) player.hp = 100;
+
+  console.log(`${player.name} healed +${healingPoints} HP`);
+  changeTurn();
+}
