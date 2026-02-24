@@ -28,3 +28,36 @@ function startGame() {
   console.log("************************************");
   console.log(`Turn: ${player1.name}`);
 }
+
+// funcion atacar 
+const attack = (attacker, defender) => {
+  const baseDamage = 20;
+  let finalDamage = baseDamage;
+
+  if (defender.isDefending) {
+    // resta el ataque menos el defender 
+    finalDamage = baseDamage - defender.defense; 
+    // la defensa se consume al recibir el golpe
+    defender.isDefending = false;
+    console.log(`${defender.name} was defending! Damage reduced to ${finalDamage}`);
+  }
+ 
+  // evitar que el daño se negativo 
+  if (finalDamage < 0) finalDamage = 0; 
+  // restar vida 
+  defender.hp -= finalDamage;
+  // Hp minimo sea 0 
+  if (defender.hp < 0) defender.hp = 0; 
+
+  console.log(`${attacker.name} attacks ${defender.name} for ${finalDamage} damage`);
+  console.log(`${defender.name} now has ${defender.hp} HP`);
+};
+
+//funcion Defender
+const defend = (player) => {
+  player.isDefending = true;
+  console.log(`${player.name} is in defense position!`);
+  console.log(`The next attack will be blocked`);
+};
+
+
