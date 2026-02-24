@@ -26,7 +26,43 @@ function startGame() {
   console.log("GAME STARTED");
   console.log(`${player1.name} | HP:${player1.hp}`);
   console.log(`${player2.name} | HP:${player2.hp}`);
-  showTurn();
+  gameLoop();
+}
+
+function gameLoop() {
+  while (isGameActive) {
+    const currentPlayer = currentTurn === 1 ? player1 : player2;
+    const opponent      = currentTurn === 1 ? player2 : player1;
+
+    showStatus();
+    console.log("----------------------------");
+    console.log(`Turn: ${currentPlayer.name}`);
+    console.log("----------------------------");
+
+    const choice = prompt(
+      `${currentPlayer.name}, choose your action:\n` +
+      `1 - Attack\n` +
+      `2 - Defend\n` +
+      `3 - Heal`
+    );
+
+    switch (choice) {
+      case "1":
+        attack(currentPlayer, opponent);
+        break;
+      case "2":
+        defend(currentPlayer);
+        break;
+      case "3":
+        heal(currentPlayer);
+        break;
+      default:
+        console.log(" Invalid option. Choose 1, 2 or 3.");
+        // no cambia turno si la opción fue inválida
+        continue;
+    }
+  }
+  console.log("        GAME OVER           ");
 }
 
 // funcion atacar 
