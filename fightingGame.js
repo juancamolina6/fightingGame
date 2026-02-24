@@ -21,13 +21,12 @@ function startGame() {
     defense: 20,
     isDefending: false,
   };
+  isGameActive = true;
 
-
-  console.log("        GAME STARTED        ");
+  console.log("GAME STARTED");
   console.log(`${player1.name} | HP:${player1.hp}`);
   console.log(`${player2.name} | HP:${player2.hp}`);
-  console.log("************************************");
-  console.log(`Turn: ${player1.name}`);
+  showTurn();
 }
 
 // funcion atacar 
@@ -85,3 +84,32 @@ function heal(player) {
   console.log(`${player.name} healed +${healingPoints} HP`);
   changeTurn();
 }
+
+function changeTurn() {
+    //operador ternario o if corto
+  currentTurn = currentTurn === 1 ? 2 : 1;
+  showTurn();
+}
+
+function showTurn() {
+  const currentPlayer = currentTurn === 1 ? player1 : player2;
+  console.log(`Turn for: ${currentPlayer.name}`);
+}
+
+function showStatus() {
+  console.log(`${player1.name}: ${player1.hp} HP | ${player2.name}: ${player2.hp} HP`);
+}
+
+// ---------- CHECK WINNER ----------
+function checkWinner() {
+  if (player1.hp <= 0 || player2.hp <= 0) {
+    const winner = player1.hp <= 0 ? player2.name : player1.name;
+
+    console.log(`${winner.toUpperCase()} WINS THE BATTLE!`);
+
+    isGameActive = false;
+  }
+}
+
+// ---------- START ----------
+startGame();
