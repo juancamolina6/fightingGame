@@ -35,9 +35,7 @@ function gameLoop() {
     const opponent      = currentTurn === 1 ? player2 : player1;
 
     showStatus();
-    console.log("----------------------------");
     console.log(`Turn: ${currentPlayer.name}`);
-    console.log("----------------------------");
 
     const choice = prompt(
       `${currentPlayer.name}, choose your action:\n` +
@@ -136,7 +134,7 @@ function showStatus() {
   console.log(`${player1.name}: ${player1.hp} HP | ${player2.name}: ${player2.hp} HP`);
 }
 
-// ---------- CHECK WINNER ----------
+//CHECK WINNER 
 function checkWinner() {
   if (player1.hp <= 0 || player2.hp <= 0) {
     const winner = player1.hp <= 0 ? player2.name : player1.name;
@@ -147,5 +145,5 @@ function checkWinner() {
   }
 }
 
-// ---------- START ----------
+//START
 startGame();
